@@ -33,7 +33,7 @@ Issues = "https://github.com/KageRyo/EvidenceMatrix/issues"
 evidencematrix = "evidencematrix.cli:entrypoint"
 
 [dependency-groups]
-dev = ["build>=1.2", "pytest>=8.0", "ruff>=0.11"]
+dev = ["build>=1.2", "pytest>=8.0", "ruff>=0.11", "twine>=6.1"]
 
 [tool.setuptools]
 package-dir = { "" = "src" }
