@@ -26,13 +26,13 @@ jobs:
           version: "0.13.5"
           enable-cache: true
       - name: Install locked dependencies
-        run: uv sync --locked --all-groups --python ${{ matrix.python-version }}
+        run: uv sync --locked --no-build --all-groups --python ${{ matrix.python-version }}
       - name: Lint and format
         run: |
-          uv run ruff check .
-          uv run ruff format --check .
+          uv run --locked --no-sync --no-build ruff check .
+          uv run --locked --no-sync --no-build ruff format --check .
       - name: Test
-        run: uv run pytest
+        run: uv run --locked --no-sync --no-build pytest
       - name: Build distributions
         run: uv build
       - name: Install built wheel
@@ -50,12 +50,12 @@ jobs:
       - name: CLI smoke test
         shell: bash
         run: |
-          uv run evidencematrix validate examples/basic
-          uv run evidencematrix build examples/basic --output "$RUNNER_TEMP/evidencematrix-out"
-          uv run evidencematrix summary examples/basic --format json > "$RUNNER_TEMP/summary.json"
+          uv run --locked --no-sync --no-build evidencematrix validate examples/basic
+          uv run --locked --no-sync --no-build evidencematrix build examples/basic --output "$RUNNER_TEMP/evidencematrix-out"
+          uv run --locked --no-sync --no-build evidencematrix summary examples/basic --format json > "$RUNNER_TEMP/summary.json"
           python -c 'import json, os, pathlib; data=json.loads(pathlib.Path(os.environ["RUNNER_TEMP"], "summary.json").read_text()); assert data["relationship_count"] == 12'
           set +e
-          uv run evidencematrix audit examples/basic --format json > "$RUNNER_TEMP/audit.json"
+          uv run --locked --no-sync --no-build evidencematrix audit examples/basic --format json > "$RUNNER_TEMP/audit.json"
           audit_status=$?
           set -e
           test "$audit_status" -eq 1
